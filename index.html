@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Convocation Party</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient confetti layer, purely decorative -->
+  <div class="confetti-bg" id="confettiBg" aria-hidden="true"></div>
+
+  <div class="app">
+
+    <!-- Ribbon stepper: encodes real progress through the flow -->
+    <header class="stepper" role="navigation" aria-label="Progress">
+      <div class="stepper__track">
+        <div class="stepper__fill" id="stepperFill"></div>
+      </div>
+      <ol class="stepper__steps">
+        <li class="step is-active" data-step="1">
+          <span class="step__dot">①</span>
+          <span class="step__label">Details</span>
+        </li>
+        <li class="step" data-step="2">
+          <span class="step__dot">②</span>
+          <span class="step__label">Secure Your Plate</span>
+        </li>
+        <li class="step" data-step="3">
+          <span class="step__dot">③</span>
+          <span class="step__label">Confirmed</span>
+        </li>
+      </ol>
+    </header>
+
+    <main class="stage">
+
+      <!-- ============ SCREEN 1 — MAIN FORM ============ -->
+      <section class="screen is-active" id="screen-rsvp" aria-labelledby="rsvpTitle">
+        <div class="hero-mark" aria-hidden="true">
+          <svg viewBox="0 0 120 90" class="cap-svg">
+            <polygon points="60,8 112,30 60,52 8,30" class="cap-top"/>
+            <path d="M28,36 L28,60 Q60,76 92,60 L92,36" class="cap-body"/>
+            <line x1="108" y1="30" x2="108" y2="62" class="cap-string"/>
+            <circle cx="108" cy="66" r="4" class="cap-tassel"/>
+          </svg>
+        </div>
+
+        <h1 id="rsvpTitle" class="title">🎓 My Convocation Party 🎓</h1>
+        <p class="subtitle">Anyone who wants to attend my convocation party must fill this form.</p>
+
+        <form class="card form-card" id="rsvpForm" novalidate>
+
+          <div class="field">
+            <label for="guestName">What name do I call you?</label>
+            <input type="text" id="guestName" name="guestName" placeholder="e.g. Chidinma" autocomplete="name" required>
+            <span class="field__error" data-error-for="guestName"></span>
+          </div>
+
+          <div class="field">
+            <label for="guestPhone">Phone number</label>
+            <input type="tel" id="guestPhone" name="guestPhone" placeholder="e.g. 0803 123 4567" autocomplete="tel" required>
+            <span class="field__error" data-error-for="guestPhone"></span>
+          </div>
+
+          <div class="field">
+            <label for="guestEmail">Email</label>
+            <input type="email" id="guestEmail" name="guestEmail" placeholder="you@example.com" autocomplete="email" required>
+            <span class="field__error" data-error-for="guestEmail"></span>
+          </div>
+
+          <fieldset class="field field--radio">
+            <legend>Are you an undergraduate?</legend>
+            <div class="radio-row">
+              <label class="radio-pill">
+                <input type="radio" name="undergrad" value="Yes" required>
+                <span>Yes</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="undergrad" value="No">
+                <span>No</span>
+              </label>
+            </div>
+            <span class="field__error" data-error-for="undergrad"></span>
+          </fieldset>
+
+          <div class="field">
+            <label for="guestFood">What is your most preferred food?</label>
+            <select id="guestFood" name="guestFood" required>
+              <option value="" disabled selected>Choose your plate…</option>
+              <option value="Jollof rice">Jollof rice</option>
+              <option value="Fried rice">Fried rice</option>
+              <option value="Jollof + fried rice">Jollof + fried rice</option>
+              <option value="Swallow">Swallow</option>
+            </select>
+            <span class="field__error" data-error-for="guestFood"></span>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="confirmTrue" name="confirmTrue" required>
+            <span>I promise that the above information is correct.</span>
+          </label>
+          <span class="field__error" data-error-for="confirmTrue"></span>
+
+          <button type="submit" class="btn btn--primary btn--block">
+            Continue to next page
+            <span class="btn__arrow">→</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- ============ SCREEN 2 — FOOD SECURITY DEPOSIT ============ -->
+      <section class="screen" id="screen-deposit" aria-labelledby="depositTitle">
+        <p class="eyebrow">One final step…</p>
+        <h1 id="depositTitle" class="title title--sm">Food Security Deposit</h1>
+        <p class="subtitle subtitle--narrow">
+          Due to the extremely high demand for food at this convocation party, all attendees are
+          required to place a <strong>₦5,000 Food Security Deposit</strong> to reserve their plate.
+        </p>
+
+        <div class="card deposit-card">
+
+          <div class="amount-row">
+            <span class="amount-label">Amount</span>
+            <span class="amount-value">₦5,000<span class="amount-value__decimal">.00</span></span>
+          </div>
+
+          <!-- Visual-only card mockup, purely decorative -->
+          <div class="paycard" aria-hidden="true">
+            <div class="paycard__row">
+              <span class="paycard__chip"></span>
+              <span class="paycard__brand">SECURE PLATE</span>
+            </div>
+            <div class="paycard__number" id="paycardNumberDisplay">•••• •••• •••• ••••</div>
+            <div class="paycard__row paycard__row--bottom">
+              <div>
+                <span class="paycard__caption">Cardholder</span>
+                <span class="paycard__value" id="paycardNameDisplay">Your name here</span>
+              </div>
+              <div>
+                <span class="paycard__caption">Expires</span>
+                <span class="paycard__value" id="paycardExpiryDisplay">MM/YY</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="pay-form" id="depositForm" novalidate>
+            <p class="demo-note">Enter your card details.</p>
+
+            <div class="field">
+              <label for="cardName">Cardholder name</label>
+              <input type="text" id="cardName" name="cardName" placeholder="As it appears on card" autocomplete="off">
+              <span class="field__error" data-error-for="cardName"></span>
+            </div>
+
+            <div class="field">
+              <label for="cardNumber">Card number</label>
+              <input type="text" id="cardNumber" name="cardNumber" inputmode="numeric" placeholder="0000 0000 0000 0000" maxlength="19" autocomplete="off">
+              <span class="field__error" data-error-for="cardNumber"></span>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="cardExpiry">Expiry date</label>
+                <input type="text" id="cardExpiry" name="cardExpiry" placeholder="MM/YY" maxlength="5" autocomplete="off">
+                <span class="field__error" data-error-for="cardExpiry"></span>
+              </div>
+              <div class="field">
+                <label for="cardCvv">CVV</label>
+                <input type="text" id="cardCvv" name="cardCvv" inputmode="numeric" placeholder="•••" maxlength="4" autocomplete="off">
+                <span class="field__error" data-error-for="cardCvv"></span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn--gold btn--block">
+              Secure my plate — ₦5,000
+            </button>
+            <p class="fine-print">You won't regret it.</p>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============ SCREEN 3 — CONFIRMATION ============ -->
+      <section class="screen" id="screen-reveal" aria-labelledby="revealTitle">
+        <div class="hero-mark" aria-hidden="true">
+          <svg viewBox="0 0 120 90" class="cap-svg">
+            <polygon points="60,8 112,30 60,52 8,30" class="cap-top"/>
+            <path d="M28,36 L28,60 Q60,76 92,60 L92,36" class="cap-body"/>
+            <line x1="108" y1="30" x2="108" y2="62" class="cap-string"/>
+            <circle cx="108" cy="66" r="4" class="cap-tassel"/>
+          </svg>
+        </div>
+
+        <h1 id="revealTitle" class="title title--sm">See you at the party.</h1>
+        <div class="reveal-card card" id="revealSummary">
+          <!-- Filled in by script.js from the form answers -->
+        </div>
+
+        <button class="btn btn--outline" id="restartBtn" type="button">Start over</button>
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      Made for people who want to eat convocation rice.
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
